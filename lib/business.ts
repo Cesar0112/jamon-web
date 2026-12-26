@@ -1,5 +1,6 @@
 // Todos los datos del negocio se editan en este archivo.
 // Los valores marcados con "EJEMPLO" se cambian con las respuestas del cliente.
+// El nombre del negocio se configura con la variable de entorno NEXT_PUBLIC_BUSINESS_NAME.
 
 export type Product = {
   name: string;
@@ -8,7 +9,7 @@ export type Product = {
 };
 
 export const business = {
-  name: "Jamón Cubano", // EJEMPLO: nombre real del negocio
+  name: process.env.NEXT_PUBLIC_BUSINESS_NAME?.trim() || "Jamón Cubano",
   tagline: "Jamón curado con tiempo y cuidado",
   intro:
     "Elaboramos jamón de forma artesanal, pieza por pieza. Escríbenos y te contamos cómo hacer tu pedido.",
